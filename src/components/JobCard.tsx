@@ -24,6 +24,8 @@ type Job = {
 export default function JobCard({ job }: { job: Job }) {
   const { isBookmarked, toggleBookmark } = useBookmarks();
 
+  console.log(job);
+
   return (
     <div className="p-5 border rounded-lg shadow-sm bg-white flex flex-col justify-between h-full">
       <div className="space-y-6">
@@ -32,7 +34,10 @@ export default function JobCard({ job }: { job: Job }) {
             <div className="relative w-12 h-12 rounded-md">
               <div className="relative w-14 h-14 rounded-md">
                 <Image
-                  src={job.companyLogo || "/company.png"}
+                  src={
+                    job.companyLogo ||
+                    "https://res.cloudinary.com/dw1ltt9iz/image/upload/v1760347238/corporation_18203659_ryqitx.png"
+                  }
                   alt="Company Logo"
                   fill
                   className="object-contain rounded-md p-1"
