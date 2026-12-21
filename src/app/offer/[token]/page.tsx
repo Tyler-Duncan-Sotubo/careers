@@ -21,6 +21,26 @@ type OfferData = {
   status: string;
 };
 
+/** What to show in place of the upload once an offer can't be signed. */
+const OFFER_NOTES: Record<string, { title: string; text: string }> = {
+  pending: {
+    title: "This offer is being updated",
+    text: "The company will email you when it is ready to sign.",
+  },
+  accepted: {
+    title: "Offer signed",
+    text: "We have your signed letter. There is nothing else to do.",
+  },
+  declined: {
+    title: "This offer is closed",
+    text: "Please contact the company if you have any questions.",
+  },
+  expired: {
+    title: "This offer has expired",
+    text: "Please contact the company if you have any questions.",
+  },
+};
+
 export default function OfferPage({ params }: { params: { token: string } }) {
   const [signedFile, setSignedFile] = useState<{
     name: string;
@@ -70,11 +90,14 @@ export default function OfferPage({ params }: { params: { token: string } }) {
     );
   }
 
+  const note = offer && OFFER_NOTES[offer.status];
+
   const handleUpload = async () => {
     if (!signedFile) return;
     setUploading(true);
     await sendSignedOffer(
       {
+        token: params.token,
         signedFile,
         candidateFullName: offer?.candidateName,
         offerId: offer?.id,
@@ -109,15 +132,11 @@ export default function OfferPage({ params }: { params: { token: string } }) {
         </a>
       </div>
 
-      {offer?.status !== "pending" && offer?.status === "signed" ? (
-        <div>
-          <Alert variant="destructive" className="mt-4">
-            <AlertTitle>Offer Status</AlertTitle>
-            <AlertDescription>
-              This offer has already been processed.
-            </AlertDescription>
-          </Alert>
-        </div>
+      {note ? (
+        <Alert className="mt-4">
+          <AlertTitle>{note.title}</AlertTitle>
+          <AlertDescription>{note.text}</AlertDescription>
+        </Alert>
       ) : (
         <div className="mt-8 space-y-3">
           <h3 className="text-lg font-semibold">Upload Signed Offer Letter</h3>
