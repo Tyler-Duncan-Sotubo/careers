@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import ApplicationLogo from "../ui/applicationLogo";
+import { CentaLogo } from "../ui/centa-logo";
 import Link from "next/link";
 import { Button } from "../ui/button";
 import { FaBookmark } from "react-icons/fa6";
@@ -14,11 +14,9 @@ const NavBar = () => {
   return (
     <div>
       <nav className="flex items-center justify-between px-8 bg-white shadow-md fixed top-0 z-[99999] w-full">
-        <ApplicationLogo
-          className="h-16 w-16"
-          src="https://res.cloudinary.com/dw1ltt9iz/image/upload/v1757584746/logo_dggjny.png"
-          alt="Logo"
-        />
+        <Link href="/" className="flex h-16 items-center">
+          <CentaLogo className="h-5 w-auto text-[#14212b]" />
+        </Link>
 
         <div className="md:hidden">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
