@@ -8,7 +8,7 @@ import { axiosInstance } from "@/lib/axios";
 import JobCard from "@/components/JobCard";
 import SearchBar from "@/components/SearchBar";
 import Loading from "@/components/ui/loading";
-import Image from "next/image";
+import CompanyLogo from "@/components/CompanyLogo";
 import EmptyState from "@/components/ui/empty-state";
 
 const fetchJobs = async (params: Record<string, any>) => {
@@ -49,7 +49,6 @@ export default function CompanyJobsPage() {
         <EmptyState
           title="No jobs available"
           description="Please try again later."
-          image="https://res.cloudinary.com/dw1ltt9iz/image/upload/v1757585356/job_ruuqp1.svg"
         />
       </div>
     );
@@ -58,17 +57,11 @@ export default function CompanyJobsPage() {
     <div className="min-h-screen p-4 sm:p-10 font-sans space-y-6">
       {companyName && (
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-14 h-14 relative bg-white rounded-md border shadow">
-            <Image
-              src={
-                companyLogo ||
-                "https://res.cloudinary.com/dw1ltt9iz/image/upload/v1757929805/company_pd8dc7.png"
-              }
-              alt={`${companyName} Logo`}
-              fill
-              className="object-contain p-2"
-            />
-          </div>
+          <CompanyLogo
+            name={companyName}
+            logo={companyLogo}
+            className="border bg-white shadow"
+          />
           <h2 className="text-2xl font-semibold">{companyName}</h2>
         </div>
       )}

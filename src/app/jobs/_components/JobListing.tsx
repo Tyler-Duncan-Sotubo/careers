@@ -88,7 +88,6 @@ export default function JobListing() {
         <EmptyState
           title="No jobs available"
           description="Please try again later."
-          image="https://res.cloudinary.com/dw1ltt9iz/image/upload/v1757585356/job_ruuqp1.svg"
         />
       </div>
     );

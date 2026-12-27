@@ -7,7 +7,7 @@ import { axiosInstance } from "@/lib/axios";
 import JobCard from "@/components/JobCard";
 import SearchBar from "@/components/SearchBar";
 import Loading from "@/components/ui/loading";
-import Image from "next/image";
+import HeroCards from "@/components/HeroCards";
 import EmptyState from "@/components/ui/empty-state";
 
 const fetchJobs = async (params: Record<string, any>) => {
@@ -64,15 +64,9 @@ export default function JobBoardLanding() {
             setLocation={setLocation}
           />
         </div>
-        {/* Right: Image */}
+        {/* Right: how it works */}
         <div className="flex justify-center md:justify-end">
-          <Image
-            src="https://res.cloudinary.com/dw1ltt9iz/image/upload/v1757929811/slider_gefeok.png"
-            alt="Find your next job"
-            width={450}
-            height={300}
-            priority
-          />
+          <HeroCards />
         </div>
       </section>
 
@@ -87,7 +81,6 @@ export default function JobBoardLanding() {
               <EmptyState
                 title="No jobs available"
                 description="Please try again later."
-                image="https://res.cloudinary.com/dw1ltt9iz/image/upload/v1757585356/job_ruuqp1.svg"
               />
             </div>
           ) : jobs.length === 0 ? (

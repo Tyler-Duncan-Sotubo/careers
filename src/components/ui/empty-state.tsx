@@ -1,28 +1,24 @@
-import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
+import { Briefcase } from "lucide-react";
 import { Button } from "./button";
 
 interface EmptyStateProps {
   title: string;
   description?: string;
-  image: StaticImageData | string;
   actionLabel?: string;
   actionHref?: string;
-  imageAlt?: string;
 }
 
 export default function EmptyState({
   title,
   description,
-  image,
-  imageAlt = "Empty state illustration",
   actionLabel,
   actionHref,
 }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center mt-10pb-10 text-center text-muted-foreground">
-      <div className="mb-6 relative w-80 h-80">
-        <Image src={image} alt={imageAlt} fill className="object-contain" />
+    <div className="flex flex-col items-center justify-center mt-10 pb-10 text-center text-muted-foreground">
+      <div className="mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-monzo-brand/10 text-monzo-brand">
+        <Briefcase className="h-12 w-12" strokeWidth={1.5} aria-hidden />
       </div>
       <h2 className="text-2xl font-semibold text-foreground">{title}</h2>
       {description && (
