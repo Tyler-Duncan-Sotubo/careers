@@ -1,4 +1,4 @@
-import Image from "next/image";
+import CompanyLogo from "@/components/CompanyLogo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useBookmarks } from "@/context/BookmarkContext";
@@ -24,26 +24,12 @@ type Job = {
 export default function JobCard({ job }: { job: Job }) {
   const { isBookmarked, toggleBookmark } = useBookmarks();
 
-  console.log(job);
-
   return (
     <div className="p-5 border rounded-lg shadow-sm bg-white flex flex-col justify-between h-full">
       <div className="space-y-6">
         <div className="flex justify-between items-start mb-3">
           <div className="flex items-center gap-4">
-            <div className="relative w-12 h-12 rounded-md">
-              <div className="relative w-14 h-14 rounded-md">
-                <Image
-                  src={
-                    job.companyLogo ||
-                    "https://res.cloudinary.com/dw1ltt9iz/image/upload/v1760347238/corporation_18203659_ryqitx.png"
-                  }
-                  alt="Company Logo"
-                  fill
-                  className="object-contain rounded-md p-1"
-                />
-              </div>
-            </div>
+            <CompanyLogo name={job.companyName} logo={job.companyLogo} />
             <div>
               <h3 className="text-lg font-semibold">{job.title}</h3>
               <Link
