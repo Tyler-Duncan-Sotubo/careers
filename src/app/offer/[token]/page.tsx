@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { use, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Loader2, FileDown } from "lucide-react";
@@ -41,7 +41,12 @@ const OFFER_NOTES: Record<string, { title: string; text: string }> = {
   },
 };
 
-export default function OfferPage({ params }: { params: { token: string } }) {
+export default function OfferPage({
+  params,
+}: {
+  params: Promise<{ token: string }>;
+}) {
+  const { token } = use(params);
   const [signedFile, setSignedFile] = useState<{
     name: string;
     type: string;
@@ -65,17 +70,17 @@ export default function OfferPage({ params }: { params: { token: string } }) {
     isLoading,
     error: queryError,
   } = useQuery<OfferData>({
-    queryKey: ["offer", params.token],
+    queryKey: ["offer", token],
     queryFn: async () => {
       const res = await axiosInstance.get(
-        `/api/offers/verify?token=${params.token}`
+        `/api/offers/verify?token=${token}`
       );
       return res.data.data;
     },
-    enabled: !!params.token,
+    enabled: !!token,
   });
 
-  if (isLoading || !params.token) return <Loading />;
+  if (isLoading || !token) return <Loading />;
 
   if (queryError) {
     return (
@@ -97,7 +102,7 @@ export default function OfferPage({ params }: { params: { token: string } }) {
     setUploading(true);
     await sendSignedOffer(
       {
-        token: params.token,
+        token,
         signedFile,
         candidateFullName: offer?.candidateName,
         offerId: offer?.id,
