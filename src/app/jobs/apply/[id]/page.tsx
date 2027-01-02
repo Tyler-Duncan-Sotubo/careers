@@ -6,7 +6,7 @@ import { axiosInstance, isAxiosError } from "@/lib/axios";
 import { useQuery } from "@tanstack/react-query";
 import Loading from "@/components/ui/loading";
 import { useCreateMutation } from "@/hooks/useCreateMutation";
-import { useState } from "react";
+import { use, useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { FaChevronCircleLeft } from "react-icons/fa";
@@ -14,13 +14,13 @@ import JobDetails from "../../_components/JobDetails";
 import { useRouter } from "next/navigation";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export default function ApplyPage({ params }: PageProps) {
-  const id = params.id;
+  const { id } = use(params);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
@@ -36,7 +36,7 @@ export default function ApplyPage({ params }: PageProps) {
   const fetchJob = async () => {
     try {
       const res = await axiosInstance.get(`/api/jobs/public/job`, {
-        params: { id: params.id },
+        params: { id },
       });
       return res.data.data;
     } catch (error) {
@@ -58,7 +58,7 @@ export default function ApplyPage({ params }: PageProps) {
   };
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["application-form", params.id],
+    queryKey: ["application-form", id],
     queryFn: () => fetchForm(),
     refetchOnMount: true,
   });

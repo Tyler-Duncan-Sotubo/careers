@@ -27,19 +27,20 @@ function generateSchema(fields: any[], questions: any[]) {
 
     switch (field.fieldType) {
       case "date":
-        shape[field.id] = z.coerce.date().refine((val) => !!val, {
-          message: `${field.label} is required`,
+        shape[field.id] = z.coerce.date({
+          error: `${field.label} is required`,
         });
 
         break;
       case "file":
-        shape[field.id] = z
-          .object({
+        shape[field.id] = z.object(
+          {
             name: z.string(),
             type: z.string(),
             base64: z.string(),
-          })
-          .refine((val) => !!val, { message: `${field.label} is required` });
+          },
+          { error: `${field.label} is required` }
+        );
 
         break;
       default:

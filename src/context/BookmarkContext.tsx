@@ -21,6 +21,8 @@ export function BookmarkProvider({ children }: { children: React.ReactNode }) {
       const stored = localStorage.getItem("bookmarks");
       if (stored) {
         const parsed = JSON.parse(stored);
+        // Saved bookmarks can only be read once the page is in the browser.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (Array.isArray(parsed)) setBookmarks(parsed);
       }
     } catch (err) {
